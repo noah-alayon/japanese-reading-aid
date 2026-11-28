@@ -1821,11 +1821,6 @@ body.dark-mode .big-number {
     margin: 0 0 12px;
 }
 
-.upload-or {
-    font-size: 15px;
-    margin: 0 0 18px;
-}
-
 .choose-file-button {
     display: inline-flex;
     align-items: center;
