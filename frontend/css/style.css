@@ -32,11 +32,13 @@ body {
     background: var(--page-bg);
 }
 
-button, a {
+button, a,
+.link {
     font: inherit;
 }
 
-a {
+a,
+.link {
     color: inherit;
 }
 
@@ -72,7 +74,8 @@ nav {
     gap: 22px;
 }
 
-nav a {
+nav a,
+.link {
     text-decoration: none;
     font-size: 15px;
     font-weight: 700;
@@ -1257,7 +1260,8 @@ body {
     gap:clamp(12px,2vw,26px)
 }
 
-.site-header nav a {
+.site-header nav a,
+.link {
     font-size:14px;
     font-weight:800;
     padding:7px 0;
@@ -1478,7 +1482,6 @@ body {
 
 .pill {
     background:var(--soft);
-    border:1px solid var(--border)
 }
 
 .big-number {
@@ -1654,7 +1657,8 @@ body.dark-mode .big-number {
         gap:8px 15px
     }
 
-    .site-header nav a {
+    .site-header nav a,
+    .link {
         font-size:13px
     }
 
