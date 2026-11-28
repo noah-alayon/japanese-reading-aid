@@ -10,9 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "mongodb": "^7.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "vite-express": "^0.22.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
