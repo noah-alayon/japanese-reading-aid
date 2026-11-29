@@ -1,6 +1,9 @@
 import express from "express";
 import ViteExpress from "vite-express";
 import { tokenize } from "kuromojin";
+import connectDB from "./db.js";
+
+const db = await connectDB();
 
 const app = express();
 const port = 3000;
