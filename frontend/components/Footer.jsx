@@ -3,7 +3,7 @@ import "../css/style.css"
 function Footer() {
   return (
     <>
-      <footer class="site-footer">
+      <footer className="site-footer">
         Japanese Reading Aide · Read More. Understand More.
       </footer>
     </>
