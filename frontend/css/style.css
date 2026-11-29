@@ -1501,7 +1501,7 @@ body {
     background:var(--soft);
     padding:20px;
     border:1px solid var(--border);
-    border-radius:10px
+    border-radius:10px;
 }
 
 .token-unknown {
