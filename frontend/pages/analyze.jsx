@@ -5,6 +5,26 @@ import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
 
 function Analyze() {
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
+    const file = formData.get("file");
+    if (!file) return;
+
+    const text = await file.text();
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ text })
+    });
+
+    const data = await response.json();
+    console.log(data);
+  }
+
   return (
     <>
       <Navbar />
@@ -20,33 +40,28 @@ function Analyze() {
           </section>
 
           <section className="analyze-container" aria-label="Reading analysis form">
-            <form id="analyze-form">
+            {/* Submit the form to send a POST to Express */}
+            <form id="analyze-form" method="POST" onSubmit={handleSubmit}>
               <div className="reading-title-field">
-                <label for="title">Reading Title</label>
-                <input type="text" id="title" maxlength="100" placeholder="Enter a title for your reading" />
+                <label htmlFor="title">Reading Title</label>
+                <input type="text" id="title" maxLength="100" placeholder="Enter a title for your reading" />
               </div>
 
               <div id="upload-panel" className="input-panel">
                 <div id="drop-zone" className="upload-area">
                   <div className="upload-icon" aria-hidden="true">✿</div>
                   <p className="upload-message">Upload file here</p>
-                  <label for="file" className="choose-file-button">
+                  <label htmlFor="file" className="choose-file-button">
                     Choose a File
                   </label>
-                  <input type="file" id="file" accept=".txt,text/plain" className="file-input" />
+                  {/* Upload file button */}
+                  <input type="file" id="file" name="file" accept=".txt,text/plain" className="file-input" />
                   <p id="file-name" className="file-name" aria-live="polite">
                     No file selected
                   </p>
                   <p className="file-hint">
                     Supports UTF-8 .txt files up to 1 MB</p>
                 </div>
-              </div>
-
-              <div id="paste-panel" className="input-panel" hidden>
-                <label for="text" className="visually-hidden">
-                  Japanese reading text
-                </label>
-                <textarea id="text" lang="ja" placeholder="今日は図書館で日本語の本を読みました。"></textarea>
               </div>
 
               <div className="analyze-submit">
