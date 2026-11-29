@@ -3,6 +3,7 @@ import "../components/Navbar"
 import "../components/Footer"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
+import { useNavigate } from "react-router-dom";
 
 function Analyze() {
   async function handleSubmit(event) {
@@ -23,6 +24,7 @@ function Analyze() {
 
     const data = await response.json();
     console.log(data);
+    // navigate("/results", { state: { data, text } });
   }
 
   return (
@@ -69,7 +71,6 @@ function Analyze() {
                   Analyze Reading
                 </button>
               </div>
-              <p id="status" className="analyze-status" role="status" aria-live="polite"></p>
             </form>
           </section>
         </div>
