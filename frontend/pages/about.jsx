@@ -7,8 +7,8 @@ function About() {
     <>
       <Navbar />
       <main>
-        <div class="container page-main">
-          <div class="page-heading">
+        <div className="container page-main">
+          <div className="page-heading">
             <h1>About Japanese Reading Aide</h1>
             <p>
               Helping Japanese learners read with fewer
@@ -16,8 +16,8 @@ function About() {
               confidence
             </p>
           </div>
-          <div class="about-grid">
-            <article class="card">
+          <div className="about-grid">
+            <article className="card">
               <h2>✿ Our Mission</h2>
               <p>
                 Japanese Reading Aide is a study companion
@@ -29,7 +29,7 @@ function About() {
                 level.
               </p>
             </article>
-            <article class="card">
+            <article className="card">
               <h2>Key Features</h2>
               <ul>
                 <li>Paste or upload Japanese text.</li>
@@ -39,7 +39,7 @@ function About() {
                 <li>Track vocabulary coverage and learning progress.</li>
               </ul>
             </article>
-            <article class="card">
+            <article className="card">
               <h2>Who Is This For?</h2>
               <p>
                 This tool is designed for Japanese learners,
@@ -48,7 +48,7 @@ function About() {
                 to improve their reading skills.
               </p>
             </article>
-            <article class="card">
+            <article className="card">
               <h2>About This Project</h2>
               <p>
                 Japanese Reading Aide is a college project created
