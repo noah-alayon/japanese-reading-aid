@@ -6,6 +6,8 @@ import Footer from "../components/Footer"
 import { useNavigate } from "react-router-dom";
 
 function Analyze() {
+  const navigate = useNavigate();
+
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -24,7 +26,7 @@ function Analyze() {
 
     const data = await response.json();
     console.log(data);
-    // navigate("/results", { state: { data, text } });
+    navigate("/results", { state: { data, text } });
   }
 
   return (

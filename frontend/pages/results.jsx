@@ -2,8 +2,14 @@ import "../css/style.css"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
 import { Link } from "react-router-dom"
+import { useLocation } from "react-router-dom";
+
 
 function Results() {
+  const location = useLocation();
+  const data = location.state.data;
+  const text = location.state.text;
+
   return (
     <>
       <Navbar/>
@@ -45,7 +51,8 @@ function Results() {
                 Red = Unfamiliar · 
                 Hover over words to see available meanings.
               </p>
-              <div className="original" id="original" lang="ja"></div>
+              {/* Original Text File Contents */}
+              <div className="original" id="original" lang="ja">{text}</div>
             </section>
             <section className="card">
               <h2>Vocabulary</h2>
