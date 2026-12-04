@@ -30,7 +30,7 @@ app.post("/api/analyze", async (req, res) => {
     const text = req.body.text;
     const words = await analyze(text, targetPOS);
     res.json(words);
-})
+});
 
 ViteExpress.listen(app, port, () => {
     console.log(`http://localhost:${port}`);

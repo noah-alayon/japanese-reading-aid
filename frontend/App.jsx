@@ -3,6 +3,7 @@ import Home from "./pages/home"
 import About from "./pages/about"
 import Analyze from "./pages/analyze"
 import Results from "./pages/results"
+import Study from "./pages/study"
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/analyze" element={<Analyze />} />
         <Route path="/results" element={<Results/>} />
+        <Route path="/study" element={<Study/>} />
       </Routes>
     </Router>
   )
