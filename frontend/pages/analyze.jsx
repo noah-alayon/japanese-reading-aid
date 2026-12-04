@@ -3,11 +3,14 @@ import "../components/Navbar"
 import "../components/Footer"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
+import { useState } from "react"
 import { useNavigate } from "react-router-dom";
 
 function Analyze() {
+  const [fileName, setFileName] = useState("");
   const navigate = useNavigate();
 
+  // Handle form submit event (when you click analyze)
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -27,6 +30,39 @@ function Analyze() {
     const data = await response.json();
     console.log(data);
     navigate("/results", { state: { data, text } });
+  }
+
+  // Handle file upload event (when you choose a file)
+  function handleChange(event) {
+    const file = event.target.files[0];
+    if (file) {
+      setFileName(file.name);
+    }
+    else {
+      setFileName("");
+    }
+  }
+
+  // Conditionally render nothing or the fileName
+  function uploadFileText() {
+    if (fileName) {
+      return (
+        <>
+          <div className="file-name">{fileName}</div>
+        </>
+      )
+    }
+
+    return (
+      <>
+        <p id="file-name" className="file-name" aria-live="polite">
+          No file selected
+        </p>
+        <p className="file-hint">
+          Supports UTF-8 .txt files up to 1 MB
+        </p>
+      </>
+    )
   }
 
   return (
@@ -59,12 +95,15 @@ function Analyze() {
                     Choose a File
                   </label>
                   {/* Upload file button */}
-                  <input type="file" id="file" name="file" accept=".txt,text/plain" className="file-input" />
-                  <p id="file-name" className="file-name" aria-live="polite">
-                    No file selected
-                  </p>
-                  <p className="file-hint">
-                    Supports UTF-8 .txt files up to 1 MB</p>
+                  <input 
+                    type="file" 
+                    id="file" 
+                    name="file" 
+                    accept=".txt,text/plain" 
+                    className="file-input" 
+                    onChange={handleChange}
+                  />
+                  {uploadFileText()}
                 </div>
               </div>
 
