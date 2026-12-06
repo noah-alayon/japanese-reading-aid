@@ -1,9 +1,9 @@
 import "../css/style.css"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
+import WordRow from "../components/WordRow";
 import { Link } from "react-router-dom"
 import { useLocation } from "react-router-dom";
-
 
 function Results() {
   const location = useLocation();
@@ -12,7 +12,7 @@ function Results() {
 
   return (
     <>
-      <Navbar/>
+      <Navbar />
       <main>
         <div className="container page-main">
           <div className="card empty" hidden="" id="empty">
@@ -23,16 +23,16 @@ function Results() {
           </div>
           <div id="content">
             <div className="page-heading">
-              <h1 id="reading-title" style={{marginTop: 24}}>
+              <h1 id="reading-title" style={{ marginTop: 24 }}>
                 Analysis Result
               </h1>
               <p>
-                Vocabulary coverage estimates recognition of 
+                Vocabulary coverage estimates recognition of
                 analyzed vocabulary occurrences, not full
                 reading comprehension.
               </p>
             </div>
-            <section className="card" style={{marginBottom: 20}}>
+            <section className="card" style={{ marginBottom: 20 }}>
               <div className="big-number" id="percent">—</div>
               <p className="stats" id="stats"></p>
               <div className="actions">
@@ -45,10 +45,10 @@ function Results() {
               </div>
               <p id="message" role="status"></p>
             </section>
-            <section className="card" style={{marginBottom: 20}}>
+            <section className="card" style={{ marginBottom: 20 }}>
               <h2>Your reading</h2>
               <p className="subtle">
-                Red = Unfamiliar · 
+                Red = Unfamiliar ·
                 Hover over words to see available meanings.
               </p>
               {/* Original Text File Contents */}
@@ -57,7 +57,7 @@ function Results() {
             <section className="card">
               <h2>Vocabulary</h2>
               <p className="subtle">
-                Check “Known” to update coverage immediately. 
+                Check “Known” to update coverage immediately.
                 Unknown words can become flashcards.
               </p>
               <div className="table-scroll">
@@ -69,14 +69,25 @@ function Results() {
                       <th>Definition</th>
                     </tr>
                   </thead>
-                  <tbody id="vocab-body"></tbody>
+                  <tbody id="vocab-body">
+                    {data
+                      .filter((word) => word.reading)
+                      .map((word, index) => (
+                        <WordRow
+                          key={index}
+                          word={word.word}
+                          reading={word?.reading}
+                          meaning={word?.meaning}
+                        />
+                      ))}
+                  </tbody>
                 </table>
               </div>
             </section>
           </div>
         </div>
       </main>
-      <Footer/>
+      <Footer />
     </>
   )
 }

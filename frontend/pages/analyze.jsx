@@ -19,15 +19,14 @@ function Analyze() {
     if (!file) return;
 
     const text = await file.text();
-    const response = await fetch("/api/analyze", {
+
+    const res = await fetch("/api/analyze", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ text })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
     });
 
-    const data = await response.json();
+    const data = await res.json();
     console.log(data);
     navigate("/results", { state: { data, text } });
   }
