@@ -1,13 +1,7 @@
-import "../css/style.css"
+import { Link } from 'react-router-dom';
 
-function Footer() {
-  return (
-    <>
-      <footer className="site-footer">
-        Japanese Reading Aide · Read More. Understand More.
-      </footer>
-    </>
-  )
+export default function Footer() {
+  return <footer className="site-footer">
+    Japanese Reading Aide · Dictionary data from <Link to="/about#dictionary">JMdict (EDRDG)</Link>
+  </footer>;
 }
-
-export default Footer
