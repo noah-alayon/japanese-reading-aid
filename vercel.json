@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "buildCommand": "npm run build && mkdir -p public && cp -R dist/. public/",
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/:page(analyze|results|readings|study|vocabulary|account|about)", "destination": "/index.html" },
+    { "source": "/readings/:id", "destination": "/index.html" }
+  ]
+}
