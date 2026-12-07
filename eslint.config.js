@@ -3,10 +3,10 @@ import globals from 'globals';
 import hooks from 'eslint-plugin-react-hooks';
 
 export default [
-  { ignores: ['dist/**', 'data/**'] },
+  { ignores: ['dist/**', 'data/**', 'public/**'] },
   js.configs.recommended,
   { files: ['shared/**/*.js'], languageOptions: { globals: { TextEncoder: 'readonly' } } },
-  { files: ['backend/**/*.js', 'test/**/*.js', '*.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['app.js', 'backend/**/*.js', 'test/**/*.js', '*.config.js'], languageOptions: { globals: globals.node } },
   {
     files: ['frontend/**/*.{js,jsx}'],
     languageOptions: { globals: globals.browser, parserOptions: { ecmaFeatures: { jsx: true } } },
