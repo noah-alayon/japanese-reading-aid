@@ -1,26 +1,24 @@
-import "../css/style.css"
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 
-function Navbar() {
-    return (
-        <>
-            <div className="site-header">
-                <div className="container nav-bar">
-                    <a className="brand" href="index.html">
-                        ✿ Japanese Reading Aide
-                    </a>
-                    <nav aria-label="Main navigation">
-                        <Link to="/" className="link">Home</Link>
-                        <Link to="/analyze" className="link">Analyze</Link>
-                        <Link to="/study" className="link">Study</Link>
-                        <Link to="/readings" className="link">Readings</Link>
-                        <Link to="/about" className="link">About</Link>
-                    </nav>
-                    <button aria-label="Switch to dark mode" className="theme-toggle" id="theme-toggle" type="button">☾</button>
-                </div>
-            </div>
-        </>
-    )
+const links = [['/', 'Home'], ['/analyze', 'Analyze'], ['/study', 'Study'], ['/readings', 'My Readings'], ['/vocabulary', 'Vocabulary'], ['/about', 'About'], ['/account', 'Account']];
+
+export default function Navbar() {
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
+  useEffect(() => {
+    document.body.classList.toggle('dark-mode', darkMode);
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
+
+  return <header className="site-header">
+    <div className="container nav-bar">
+      <Link className="brand" to="/">✿ Japanese Reading Aide</Link>
+      <nav aria-label="Main navigation">
+        {links.map(([path, label]) => <NavLink key={path} to={path} end={path === '/'}>{label}</NavLink>)}
+      </nav>
+      <button className="theme-toggle" type="button"
+        aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+        onClick={() => setDarkMode(!darkMode)}>{darkMode ? '☀' : <span className="moon-icon" aria-hidden="true" />}</button>
+    </div>
+  </header>;
 }
-
-export default Navbar
