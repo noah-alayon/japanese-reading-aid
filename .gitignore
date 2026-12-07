@@ -6,3 +6,5 @@ dist/
 data/*
 !data/jmdict-eng-3.6.2.json.gz
 .DS_Store
+public/
+.vercel/
