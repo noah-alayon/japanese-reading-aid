@@ -1,11 +1,7 @@
-import "../css/style.css"
-import Navbar from "../components/Navbar"
-import Footer from "../components/Footer"
 
 function About() {
   return (
     <>
-      <Navbar />
       <main>
         <div className="container page-main">
           <div className="page-heading">
@@ -21,7 +17,7 @@ function About() {
               <h2>✿ Our Mission</h2>
               <p>
                 Japanese Reading Aide is a study companion
-                designed to heip Japanese learners read more,
+                designed to help Japanese learners read more,
                 understand more, and grow their vocabulary.
                 By analyzing texts and highlighting unfamiliar
                 words, we make it easier to build reading
@@ -58,9 +54,19 @@ function About() {
               </p>
             </article>
           </div>
+          <section className="card dictionary-card" id="dictionary">
+            <h2>Dictionary sources</h2>
+            <p>English definitions and dictionary readings come from JMdict, copyright
+              Electronic Dictionary Research and Development Group (EDRDG). The app
+              extracts English glosses and normalizes kana from the jmdict-simplified JSON conversion.</p>
+            <ul>
+              <li><a href="https://www.edrdg.org/jmdict/j_jmdict.html">JMdict project documentation</a></li>
+              <li><a href="https://www.edrdg.org/edrdg/licence.html">EDRDG dictionary licence (CC BY-SA 4.0)</a></li>
+              <li><a href="https://github.com/scriptin/jmdict-simplified">jmdict-simplified</a></li>
+            </ul>
+          </section>
         </div>
       </main>
-      <Footer />
     </>
   )
 }
