@@ -11,30 +11,6 @@ Japanese Reading Aide helps Japanese learners understand what they read and buil
 - **Study with flashcards**, review missed words, and see completed sessions and overall progress.
 - **Switch between light and dark mode.** The app remembers your preference in your browser.
 
-## Run Locally
-
-You’ll need Node.js 22.12 or newer, npm, and a running MongoDB instance for dictionary lookups and saved progress.
-
-1. Clone the repository and open the folder containing `package.json` in VS Code.
-2. In the VS Code terminal, install dependencies and create the local configuration file.
-
-   ```sh
-   npm ci
-   cp -n .env.example .env
-   ```
-
-3. Start MongoDB. If it runs somewhere other than `mongodb://127.0.0.1:27017`, update `MONGO_URI` in `.env`.
-4. Import JMdict and start the application.
-
-   ```sh
-   npm run import:dictionary
-   npm run dev
-   ```
-
-   The importer reads `data/jmdict-eng-3.6.2.json.gz` directly. Keep the file compressed. If JMdict is already imported into the configured database, skip the import.
-
-5. Open [http://127.0.0.1:3000](http://127.0.0.1:3000) or the URL shown in your terminal.
-
 ## How to Use
 
 1. **Try a sample.** On the homepage, click **Try a sample** to open Analyze with a Japanese passage already filled in. To use your own text, click **Analyze a reading**, enter an optional title, and paste text or upload a UTF-8 `.txt` file up to 1 MB.
@@ -53,8 +29,6 @@ Anyone can analyze a passage. Create an account with a username and password to 
 - **Database** — MongoDB
 - **Japanese tokenization** — Kuromojin
 - **Dictionary** — JMdict via jmdict-simplified
-
-For a production build, run `npm run build` and then `npm start`. Express serves the built frontend and API from the same address.
 
 ## Dictionary Attribution
 
